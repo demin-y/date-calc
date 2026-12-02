@@ -93,11 +93,13 @@ GtkWidget *cal1, *cal2, *lDiff;
 static void day_selected() {
 	guint year1, month1, day1;
 	gtk_calendar_get_date(GTK_CALENDAR(cal1), &year1, &month1, &day1);
-	int jd1 = computeJD(year1, month1 + 1, day1);
+	month1++;
+	int jd1 = computeJD(year1, month1, day1);
 
 	guint year2, month2, day2;
 	gtk_calendar_get_date(GTK_CALENDAR(cal2), &year2, &month2, &day2);
-	int diff = computeJD(year2, month2 + 1, day2) - jd1;
+	month2++;
+	int diff = computeJD(year2, month2, day2) - jd1;
 	if (diff < 0)
 		diff = -diff;
 
